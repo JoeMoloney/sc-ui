@@ -1,0 +1,23 @@
+[package]
+name = "sc-ui"
+description = "Live fuel and travel companion for Star Citizen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Swap in new builds of sc-ui-panel while the window is open. For development only.
+live-edit = ["dep:libloading"]
+
+[dependencies]
+sc-telemetry-client.workspace = true
+tokio.workspace = true
+rpassword.workspace = true
+eframe.workspace = true
+sc-ui-panel = { path = "../sc-ui-panel" }
+libloading = { version = "0.8", optional = true }
+
+[dev-dependencies]
+sc-telemetry-proto.workspace = true
+sc-telemetry-mock.workspace = true
